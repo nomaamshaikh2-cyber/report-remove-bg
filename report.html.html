@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BGMI Character Report</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1d2671, #c33764);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #ff6b35;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      margin-top: 5px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .main-card {
+      background: white;
+      color: black;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .form-title {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #1d2671;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: #ff6b35;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .submit-btn:hover {
+      background: #e05528;
+    }
+
+    /* Report page styling */
+    #reportPage {
+      display: none;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .report-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      color: black;
+      position: relative;
+    }
+
+    .alert-box {
+      background: #fff3cd;
+      border-left: 5px solid #ff9800;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+
+    .info-box {
+      background: #f8f9fa;
+      border-left: 5px solid #ff6b35;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- MAIN PAGE -->
+  <div id="mainPage" class="container">
+    <div class="header">
+      <div class="logo">BGMI</div>
+      <div class="subtitle">Battlegrounds Mobile India</div>
+      <div style="color: rgba(255, 255, 255, 0.8); font-size: 1rem;">Character ID Registration Portal</div>
+    </div>
+
+    <div class="main-card">
+      <h2 class="form-title">Enter Your Character ID</h2>
+      <form id="characterForm">
+        <div class="input-group">
+          <label class="input-label" for="characterId">BGMI Character ID</label>
+          <input type="text" id="characterId" name="characterId" class="input-field" 
+                 placeholder="Enter your BGMI Character ID" required pattern="[0-9]{8,12}">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="playerName">Player Name (Optional)</label>
+          <input type="text" id="playerName" name="playerName" class="input-field" placeholder="Enter your player name">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="server">Server Region</label>
+          <select id="server" name="server" class="input-field" required>
+            <option value="">Select Server</option>
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="North America">North America</option>
+            <option value="South America">South America</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Character ID</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- REPORT PAGE -->
+  <div id="reportPage">
+    <div class="report-card">
+      <h2 style="text-align:center; color:#ff6b35; margin-bottom:20px;">📄 BGMI Character Report</h2>
+
+      <div><strong>Character ID:</strong> <span id="reportCharacterId"></span></div>
+      <div><strong>Player Name:</strong> <span id="reportPlayerName"></span></div>
+      <div><strong>Server Region:</strong> <span id="reportServer"></span></div>
+      <div><strong>Report Number:</strong> <span id="reportNumber"></span></div>
+      <div><strong>Submission Date:</strong> <span id="reportDate"></span></div>
+      <div><strong>Submitted At:</strong> <span id="currentDateTime"></span></div>
+
+      <div class="info-box">
+        <p>
+          “If this report is not addressed, your account may be subject to suspension.”:
+          <br>1️⃣ <strong>Language Violation</strong> (abusive chat)  
+          <br>2️⃣ <strong>Exploiting Bugs</strong> (unfair advantage)  
+          <br>3️⃣ <strong>Misbehavior with Teammates</strong> (toxic behavior)  
+          <br><br>
+          ⚠️ <em>“Please resolve this report at the earliest. Failure to do so may result in temporary restrictions on your account.”</em>
+        </p>
+      </div>
+
+      <div class="alert-box">
+        <p>
+          ⚠️ <strong>Report Awareness</strong><br><br>
+          The Notice from official BGMI.  
+          The notice is designed to provide reassurance to the user by emphasizing that there is no reason to worry and that the situation can be addressed efficiently and without complications. It encourages the player to remain calm throughout the process, to maintain confidence in the steps being taken, and to trust that the verification procedure is being handled appropriately.    
+          <br><br>
+          ✅ This is a <strong>Notice</strong>. Your BGMI account has been flagged, and a report has been placed against it. According to the notice, you are required to make a payment of ₹799, which is described as fully refundable. The message further claims that you will receive a refund of ₹749 after the process is complete. It also states that your account will be reviewed by a “BGMI professional” within 2–3 minutes, and that your refund will be issued within 45 seconds of successful verification.
+        </p>
+      </div>
+
+      <div style="margin-top:30px; text-align:center;">
+        <button onclick="goBackToForm()" class="submit-btn">🔙 Back to Form</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("characterForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Fill report page with form data
+      document.getElementById("reportCharacterId").innerText = document.getElementById("characterId").value;
+      document.getElementById("reportPlayerName").innerText = document.getElementById("playerName").value || "N/A";
+      document.getElementById("reportServer").innerText = document.getElementById("server").value;
+
+      // Generate random report number
+      document.getElementById("reportNumber").innerText = "BGMI-" + Math.floor(Math.random() * 1000000);
+
+      // Date + Time
+      const now = new Date();
+      document.getElementById("reportDate").innerText = now.toLocaleDateString();
+      document.getElementById("currentDateTime").innerText = now.toLocaleTimeString();
+
+      // Switch page
+      document.getElementById("mainPage").style.display = "none";
+      document.getElementById("reportPage").style.display = "block";
+    });
+
+    function goBackToForm() {
+      document.getElementById("reportPage").style.display = "none";
+      document.getElementById("mainPage").style.display = "flex";
+    }
+  </script>
+</body>
+</html>
+
